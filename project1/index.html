@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Unique Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="calculator-container">
+    <!-- Theme Toggle -->
+    <div class="theme-toggle">
+      <button id="theme-btn" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <!-- History (shows expression like: 7 + / 7 + (3²) / 9² =) -->
+    <div class="calculator-history">History: </div>
+
+    <!-- Main display -->
+    <div class="calculator-display">0</div>
+
+    <!-- Buttons -->
+    <div class="calculator-buttons">
+      <!-- Row 1 -->
+      <button class="btn btn-operator" data-action="clear">AC</button>
+      <button class="btn btn-operator" data-action="cancel">🔙</button>
+      <button class="btn btn-operator" data-action="square">x²</button>
+      <button class="btn btn-operator" data-action="modulo">%</button>
+      <button class="btn btn-operator" data-action="divide">÷</button>
+
+      <!-- Row 2 -->
+      <button class="btn btn-number">7</button>
+      <button class="btn btn-number">8</button>
+      <button class="btn btn-number">9</button>
+      <button class="btn btn-operator" data-action="multiply">×</button>
+
+      <!-- Row 3 -->
+      <button class="btn btn-number">4</button>
+      <button class="btn btn-number">5</button>
+      <button class="btn btn-number">6</button>
+      <button class="btn btn-operator" data-action="subtract">-</button>
+
+      <!-- Row 4 -->
+      <button class="btn btn-number">1</button>
+      <button class="btn btn-number">2</button>
+      <button class="btn btn-number">3</button>
+      <button class="btn btn-operator" data-action="add">+</button>
+
+      <!-- Row 5 -->
+      <button class="btn btn-number span-two">0</button>
+      <button class="btn btn-number" data-action="decimal">.</button>
+      <button class="btn btn-equal" data-action="calculate">=</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

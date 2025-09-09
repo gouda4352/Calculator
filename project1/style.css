@@ -1,0 +1,121 @@
+/* ===== Base ===== */
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* ===== Container ===== */
+.calculator-container {
+  border-radius: 20px;
+  padding: 20px;
+  width: 320px;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* ===== Theme Toggle ===== */
+.theme-toggle {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+#theme-btn {
+  background: none;
+  border: none;
+  font-size: 1.5em;
+  cursor: pointer;
+}
+
+/* ===== History / Display ===== */
+.calculator-history {
+  font-size: 1em;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: right;
+  margin-bottom: 5px;
+  min-height: 20px;
+  overflow: hidden;
+}
+.calculator-display {
+  font-size: 2.2em;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: right;
+  margin-bottom: 20px;
+  overflow: hidden;
+  min-height: 60px;
+}
+
+/* ===== Buttons ===== */
+.calculator-buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.btn {
+  width: 100%;
+  padding: 15px 0;
+  font-size: 1.5em;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn-number { background-color: var(--number-bg); color: var(--text); }
+.btn-number:hover { background-color: var(--number-hover); }
+
+.btn-operator { background-color: var(--operator-bg); color: #fff; }
+.btn-operator:hover { background-color: var(--operator-hover); }
+
+.btn-equal { background-color: var(--equal-bg); grid-column: span 2; color: #fff; }
+.btn-equal:hover { background-color: var(--equal-hover); }
+
+.span-two { grid-column: span 2; background-color: var(--number-bg); color: var(--text); }
+.span-two:hover { background-color: var(--number-hover); }
+
+/* ===== Light Theme Vars ===== */
+:root {
+  --bg: #f5f6fa;
+  --container-bg: #fff;
+  --text: #2c3e50;
+  --history-bg: #ecf0f1;
+  --display-bg: #bdc3c7;
+  --number-bg: #dcdde1;
+  --number-hover: #b2bec3;
+  --operator-bg: #f39c12;
+  --operator-hover: #e67e22;
+  --equal-bg: #2ecc71;
+  --equal-hover: #27ae60;
+}
+
+/* ===== Dark Theme Vars ===== */
+body.dark {
+  --bg: #2c3e50;
+  --container-bg: #34495e;
+  --text: #ecf0f1;
+  --history-bg: #1c2833;
+  --display-bg: #212f3d;
+  --number-bg: #5d6d7e;
+  --number-hover: #7f8c8d;
+  --operator-bg: #f39c12;
+  --operator-hover: #e67e22;
+  --equal-bg: #2ecc71;
+  --equal-hover: #27ae60;
+}
+
+/* ===== Apply Theme ===== */
+body { background: var(--bg); color: var(--text); }
+.calculator-container { background-color: var(--container-bg); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+.calculator-history { background-color: var(--history-bg); color: var(--text); }
+.calculator-display { background-color: var(--display-bg); color: var(--text); }
+
+@media (max-width: 400px) {
+  .calculator-container { width: 95%; padding: 10px; }
+  .calculator-display { font-size: 2em; padding: 15px; }
+  .btn { font-size: 1.2em; padding: 10px 0; }
+}
